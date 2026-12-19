@@ -1,0 +1,1 @@
+-keepclassmembers class lt.vakaris.pulsas.Bridge { @android.webkit.JavascriptInterface <methods>; }

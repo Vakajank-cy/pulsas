@@ -1,0 +1,84 @@
+name: Release
+# Run from the Actions tab (or: gh workflow run release.yml -f tag=v1.0.0).
+on:
+  workflow_dispatch:
+    inputs:
+      tag: { description: "Release tag (e.g. v1.0.0)", required: true }
+permissions:
+  contents: write
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    env:
+      KS: ${{ secrets.KEYSTORE_BASE64 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: Build
+        env:
+          APP_KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          APP_KS_ALIAS: ${{ secrets.KEYSTORE_ALIAS }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          export PULSAS_VERSION="${TAG#v}" PULSAS_CODE="${{ github.run_number }}"
+          if [ -n "$KS" ]; then echo "$KS" | base64 -d > release.keystore; ./gradlew assembleRelease --no-daemon; cp app/build/outputs/apk/release/app-release.apk Pulsas.apk
+          else ./gradlew assembleDebug --no-daemon; cp app/build/outputs/apk/debug/app-debug.apk Pulsas.apk; fi
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: Pulsas.apk }
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - name: Build (unsigned)
+        working-directory: ios
+        env: { TAG: "${{ inputs.tag }}" }
+        run: |
+          sed -i '' "s/CFBundleShortVersionString: \"1.0.0\"/CFBundleShortVersionString: \"${TAG#v}\"/" project.yml
+          xcodegen generate
+          xcodebuild -project Pulsas.xcodeproj -scheme Pulsas -configuration Release -sdk iphoneos \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          mkdir -p Payload && cp -R build/Build/Products/Release-iphoneos/Pulsas.app Payload/
+          zip -qr ../Pulsas.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: ios, path: Pulsas.ipa }
+
+  release:
+    needs: [android, ios]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { path: out, merge-multiple: true, pattern: "{android,ios}" }
+      - name: Browser version
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          html = pathlib.Path('web/index.html').read_text()
+          js = pathlib.Path('web/app.js').read_text().replace('</script>', '<\\/script>')
+          pathlib.Path('out/Pulsas.html').write_text(html.replace('<script src="app.js"></script>', '<script>' + js + '</script>'))
+          PY
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag }}
+          name: Pulsas ${{ inputs.tag }}
+          make_latest: true
+          files: out/*
+          body: |
+            **Pulsas** – phone health check: battery wear, storage, memory, heat, screen time and hardware tests. Lithuanian, English, Russian.
+
+            | Phone | File |
+            |---|---|
+            | Android 7 or newer | `Pulsas.apk` |
+            | iPhone (iOS 15+, install with AltStore or Sideloadly) | `Pulsas.ipa` |
+            | Any browser (only part of the data) | `Pulsas.html` · https://vakajank-cy.github.io/pulsas/ |
+      - name: Browser version on GitHub Pages
+        run: |
+          mkdir -p _site && cp web/* _site/ && touch _site/.nojekyll
+          cd _site && git init -q -b gh-pages && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Pulsas ${{ inputs.tag }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
