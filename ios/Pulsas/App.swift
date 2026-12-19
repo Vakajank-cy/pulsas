@@ -113,7 +113,7 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKUIDelegate {
 
     private func topController() -> UIViewController? {
         let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
-        var top = scene?.windows.first { $0.isKeyWindow }?.rootViewController
+        var top = scene?.windows.first(where: { $0.isKeyWindow })?.rootViewController
         while let p = top?.presentedViewController { top = p }
         return top
     }
