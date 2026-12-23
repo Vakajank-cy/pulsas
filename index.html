@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<title>Pulse</title>
+<style>
+:root{--bg:#f2f3f7;--card:#fff;--text:#111318;--sub:#646a78;--line:#e3e5ec;--acc:#e5484d;--acc2:#fdecec;--good:#1fa463;--mid:#e6a100;--bad:#e5484d;--blue:#3b82f6}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0d12;--card:#171a21;--text:#eef0f5;--sub:#9aa1b1;--line:#262a33;--acc2:#2a1618}}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transparent;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 16px 6px}
+header h1{font-size:24px;margin:0;flex:1;display:flex;gap:8px;align-items:center}
+header svg{width:28px;height:28px}
+.lang{display:flex;gap:2px}
+.lang button{border:0;background:none;font-weight:700;font-size:13px;padding:5px 7px;border-radius:8px;color:var(--sub);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--acc2);color:var(--acc)}
+main{padding:0 16px;max-width:720px;margin:0 auto}
+.card{background:var(--card);border-radius:20px;padding:16px;margin:12px 0}
+.card h2{font-size:17px;margin:0 0 10px}
+.card h3{font-size:14px;margin:14px 0 6px;color:var(--sub);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.muted{color:var(--sub);font-size:13px}
+.row{display:flex;align-items:center;gap:12px}
+.hero{display:flex;gap:16px;align-items:center}
+.ring{width:132px;height:132px;flex:none}
+.big{font-size:26px;font-weight:800;margin:0}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv:last-child{border:0}.kv span{color:var(--sub)}.kv b{text-align:right;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border-radius:18px;padding:14px;cursor:pointer;border:0;text-align:left;width:100%}
+.tile small{color:var(--sub);font-size:12px;display:block}
+.tile b{font-size:22px;display:block;margin:2px 0}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;border-radius:6px}
+.tip{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tip:last-child{border:0}
+.tip .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;font-size:18px}
+.tip b{display:block}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 2px calc(6px + env(safe-area-inset-bottom));z-index:10}
+nav.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--sub);padding:4px 6px;min-width:56px;cursor:pointer}
+nav.tabs svg{width:24px;height:24px}
+nav.tabs button[aria-current=true]{color:var(--acc)}
+.btn{border:0;border-radius:14px;padding:11px 14px;background:var(--acc);color:#fff;font-weight:700;cursor:pointer}
+.btn.light{background:var(--acc2);color:var(--acc)}
+.btn:disabled{opacity:.5}
+.tests{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.test{background:var(--card);border-radius:18px;padding:14px;border:0;text-align:left;cursor:pointer}
+.test i{font-style:normal;font-size:26px;display:block}
+.test b{display:block;margin-top:6px}
+.test span{font-size:12px}
+.ok{color:var(--good)}.fail{color:var(--bad)}
+.chart{width:100%;height:120px;display:block}
+.app{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.app:last-child{border:0}.app span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.full{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;text-align:center;touch-action:none}
+.full .hint{background:rgba(0,0,0,.55);padding:10px 14px;border-radius:12px;font-size:14px;margin:20px}
+.cells{position:absolute;inset:0;display:grid}
+.cells div{border:1px solid rgba(255,255,255,.12)}
+.cells div.hit{background:#1fa463}
+.note{font-size:12px;color:var(--sub);border-left:3px solid var(--mid);padding-left:10px;margin-top:10px}
+.pill{display:inline-block;font-size:12px;border-radius:999px;padding:2px 9px;font-weight:600}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop stop-color=%22%23ff7693%22/%3E%3Cstop offset=%22.56%22 stop-color=%22%234b0a2a%22/%3E%3Cstop offset=%221%22 stop-color=%22%23ffa155%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222.500%22 fill=%22url(%23g)%22/%3E%3Crect x=%2229%22 y=%2218%22 width=%2242%22 height=%2264%22 rx=%2211%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%228.500%22/%3E%3Cpath d=%22M39.500 51H44L48.500 41 54 60 57 51H60.500%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%225.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 /%3E%3C/svg%3E" alt="" width="30" height="30">Pulse</h1>
+  <div class="lang" id="lang"><button data-l="lt">LT</button><button data-l="en">EN</button><button data-l="ru">RU</button></div>
+</header>
+<main id="main"></main>
+<nav class="tabs" id="tabs"></nav>
+<div id="overlay"></div>
+<script src="app.js"></script>
+</body>
+</html>
