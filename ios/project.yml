@@ -15,14 +15,14 @@ targets:
     info:
       path: Pulsas/Info.plist
       properties:
-        CFBundleDisplayName: Pulsas
-        CFBundleShortVersionString: "1.0.0"
+        CFBundleDisplayName: Pulse
+        CFBundleShortVersionString: "1.1.0"
         CFBundleVersion: "1"
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        NSMicrophoneUsageDescription: "Pulsas uses the microphone only for the microphone test. Nothing is recorded or sent."
-        NSCameraUsageDescription: "Pulsas uses the camera light only for the flashlight test."
-        NSMotionUsageDescription: "Pulsas uses the motion sensors only for the sensor test."
+        NSMicrophoneUsageDescription: "Pulse uses the microphone only for the microphone test. Nothing is recorded or sent."
+        NSCameraUsageDescription: "Pulse uses the camera light only for the flashlight test."
+        NSMotionUsageDescription: "Pulse uses the motion sensors only for the sensor test."
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: lt.vakaris.pulsas

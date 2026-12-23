@@ -1,8 +1,8 @@
-/* Pulsas: phone health check. Battery health and wear, storage, memory, heat, how much the phone is used,
+/* Pulse: phone health check. Battery health and wear, storage, memory, heat, how much the phone is used,
    and tests for the screen, touch, speaker, microphone, vibration, flashlight, sensors and buttons.
    On Android and iPhone the app gives real numbers through a small bridge; in a browser it shows what the browser knows. */
 'use strict';
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -52,7 +52,7 @@ const T = {
     iosBattery: 'iPhone baterijos būklę rasi: Nustatymai → Baterija → Baterijos būklė ir įkrovimas.',
     tipsBattery: 'Kad baterija tarnautų ilgiau', btips: ['Laikyk įkrovą tarp 20 % ir 80 %.', 'Nekrauk karštoje vietoje ir nežaisk kraudamas.', 'Naudok gerą kroviklį ir kabelį.', 'Ilgam padėdamas, palik apie 50 % įkrovos.'],
     internal: 'Vidinė atmintis', used: 'Užimta', free: 'Laisva', total: 'Iš viso', ram: 'Operatyvioji atmintis (RAM)', apps: 'Programos', data: 'Duomenys', cache: 'Talpykla (cache)', appCount: 'Įdiegtų programų',
-    screenTime: 'Ekrano laikas šiandien', unlocks: 'Atrakinta kartų', topApps: 'Daugiausia naudotos šiandien', week: 'Ekrano laikas per savaitę', needAccess: 'Kad matytum, kiek ir kokias programas naudoji, leisk Pulsas matyti naudojimo duomenis.', grant: 'Leisti', onlyAndroid: 'Šie duomenys yra tik Android telefonuose. iPhone: Nustatymai → Ekrano laikas.',
+    screenTime: 'Ekrano laikas šiandien', unlocks: 'Atrakinta kartų', topApps: 'Daugiausia naudotos šiandien', week: 'Ekrano laikas per savaitę', needAccess: 'Kad matytum, kiek ir kokias programas naudoji, leisk Pulse matyti naudojimo duomenis.', grant: 'Leisti', onlyAndroid: 'Šie duomenys yra tik Android telefonuose. iPhone: Nustatymai → Ekrano laikas.',
     uptime: 'Veikia be perkrovimo', model: 'Modelis', maker: 'Gamintojas', android: 'Android versija', ios: 'iOS versija', patch: 'Saugumo atnaujinimas', built: 'Sistemos data', cpu: 'Procesorius', cores: 'Branduoliai', display: 'Ekranas', refresh: 'Atnaujinimo dažnis', sensors: 'Jutikliai', thermal: 'Įkaitimas', lowPower: 'Energijos taupymas', network: 'Ryšys', copy: 'Kopijuoti ataskaitą', copied: 'Nukopijuota',
     th: ['Vėsus', 'Šiltas', 'Šiltokas', 'Karštas', 'Labai karštas', 'Kritinis', 'Išsijungs'],
     tScreen: 'Ekranas', tScreenD: 'Spalvos, negyvi taškai', tTouch: 'Lietimas', tTouchD: 'Perbrauk visus langelius', tSpeaker: 'Garsiakalbis', tSpeakerD: 'Kairė, dešinė', tMic: 'Mikrofonas', tMicD: 'Pasakyk ką nors', tVib: 'Vibracija', tVibD: 'Ar jauti?', tTorch: 'Žibintuvėlis', tTorchD: 'Įjungti / išjungti', tSensor: 'Jutikliai', tSensorD: 'Pakreipk telefoną', tKeys: 'Mygtukai', tKeysD: 'Garso mygtukai', tMulti: 'Keli pirštai', tMultiD: 'Kiek pirštų mato',
@@ -65,8 +65,8 @@ const T = {
     rPatch: 'Senas saugumo atnaujinimas', rPatchD: (m) => `Paskutinis saugumo atnaujinimas prieš ${m} mėn. Patikrink: Nustatymai → Sistemos naujinimai.`,
     rRam: 'Mažai laisvos RAM', rRamD: 'Uždaryk programas, kurių nenaudoji.',
     rScreen: 'Daug ekrano laiko', rScreenD: (h) => `Šiandien ekranas įjungtas ${h}. Padaryk pertrauką akims.`,
-    webNote: 'Naršyklėje matosi tik dalis duomenų. Įsidiek Pulsas programėlę telefone, kad matytum viską.',
-    days: 'd.', hours: 'val.', min: 'min.', refresh: 'Atnaujinti', about: 'Pulsas – nemokama atviro kodo programa. Duomenys niekur nesiunčiami.',
+    webNote: 'Naršyklėje matosi tik dalis duomenų. Įsidiek Pulse programėlę telefone, kad matytum viską.',
+    days: 'd.', hours: 'val.', min: 'min.', refresh: 'Atnaujinti', about: 'Pulse – nemokama atviro kodo programa. Duomenys niekur nesiunčiami.',
   },
   en: {
     overview: 'Overview', battery: 'Battery', storage: 'Storage', usage: 'Usage', tests: 'Tests', info: 'Info',
@@ -80,7 +80,7 @@ const T = {
     iosBattery: 'On iPhone, see Settings → Battery → Battery Health & Charging.',
     tipsBattery: 'Make the battery last longer', btips: ['Keep the charge between 20% and 80%.', 'Do not charge in a hot place or play while charging.', 'Use a good charger and cable.', 'When storing the phone, leave it at about 50%.'],
     internal: 'Internal storage', used: 'Used', free: 'Free', total: 'Total', ram: 'Memory (RAM)', apps: 'Apps', data: 'Data', cache: 'Cache', appCount: 'Installed apps',
-    screenTime: 'Screen time today', unlocks: 'Unlocks', topApps: 'Most used today', week: 'Screen time this week', needAccess: 'To see how much and which apps you use, allow Pulsas to see usage data.', grant: 'Allow', onlyAndroid: 'This is only on Android. On iPhone: Settings → Screen Time.',
+    screenTime: 'Screen time today', unlocks: 'Unlocks', topApps: 'Most used today', week: 'Screen time this week', needAccess: 'To see how much and which apps you use, allow Pulse to see usage data.', grant: 'Allow', onlyAndroid: 'This is only on Android. On iPhone: Settings → Screen Time.',
     uptime: 'Running without restart', model: 'Model', maker: 'Maker', android: 'Android version', ios: 'iOS version', patch: 'Security update', built: 'System date', cpu: 'Processor', cores: 'Cores', display: 'Screen', refresh: 'Refresh rate', sensors: 'Sensors', thermal: 'Heat', lowPower: 'Low power mode', network: 'Network', copy: 'Copy report', copied: 'Copied',
     th: ['Cool', 'Warm', 'Quite warm', 'Hot', 'Very hot', 'Critical', 'Shutting down'],
     tScreen: 'Screen', tScreenD: 'Colours, dead pixels', tTouch: 'Touch', tTouchD: 'Swipe over every cell', tSpeaker: 'Speaker', tSpeakerD: 'Left, right', tMic: 'Microphone', tMicD: 'Say something', tVib: 'Vibration', tVibD: 'Can you feel it?', tTorch: 'Flashlight', tTorchD: 'On / off', tSensor: 'Sensors', tSensorD: 'Tilt the phone', tKeys: 'Buttons', tKeysD: 'Volume buttons', tMulti: 'Multi-touch', tMultiD: 'How many fingers',
@@ -93,8 +93,8 @@ const T = {
     rPatch: 'Old security update', rPatchD: (m) => `The last security update is ${m} months old. Check Settings → System updates.`,
     rRam: 'Little free RAM', rRamD: 'Close apps you are not using.',
     rScreen: 'Lots of screen time', rScreenD: (h) => `The screen has been on for ${h} today. Give your eyes a break.`,
-    webNote: 'A browser shows only part of the data. Install the Pulsas app on your phone to see everything.',
-    days: 'd', hours: 'h', min: 'min', refresh: 'Refresh', about: 'Pulsas is a free, open-source app. Nothing is sent anywhere.',
+    webNote: 'A browser shows only part of the data. Install the Pulse app on your phone to see everything.',
+    days: 'd', hours: 'h', min: 'min', refresh: 'Refresh', about: 'Pulse is a free, open-source app. Nothing is sent anywhere.',
   },
   ru: {
     overview: 'Обзор', battery: 'Батарея', storage: 'Память', usage: 'Использование', tests: 'Тесты', info: 'Инфо',
@@ -108,7 +108,7 @@ const T = {
     iosBattery: 'На iPhone: Настройки → Аккумулятор → Состояние аккумулятора и зарядка.',
     tipsBattery: 'Чтобы батарея служила дольше', btips: ['Держи заряд между 20% и 80%.', 'Не заряжай в жарком месте и не играй во время зарядки.', 'Используй хорошую зарядку и кабель.', 'Для хранения оставь около 50%.'],
     internal: 'Внутренняя память', used: 'Занято', free: 'Свободно', total: 'Всего', ram: 'Оперативная память (RAM)', apps: 'Приложения', data: 'Данные', cache: 'Кэш', appCount: 'Установлено приложений',
-    screenTime: 'Время экрана сегодня', unlocks: 'Разблокировок', topApps: 'Больше всего сегодня', week: 'Время экрана за неделю', needAccess: 'Чтобы видеть, сколько и какими приложениями пользуешься, разреши Pulsas доступ к данным использования.', grant: 'Разрешить', onlyAndroid: 'Это только на Android. На iPhone: Настройки → Экранное время.',
+    screenTime: 'Время экрана сегодня', unlocks: 'Разблокировок', topApps: 'Больше всего сегодня', week: 'Время экрана за неделю', needAccess: 'Чтобы видеть, сколько и какими приложениями пользуешься, разреши Pulse доступ к данным использования.', grant: 'Разрешить', onlyAndroid: 'Это только на Android. На iPhone: Настройки → Экранное время.',
     uptime: 'Работает без перезагрузки', model: 'Модель', maker: 'Производитель', android: 'Версия Android', ios: 'Версия iOS', patch: 'Обновление безопасности', built: 'Дата системы', cpu: 'Процессор', cores: 'Ядра', display: 'Экран', refresh: 'Частота обновления', sensors: 'Датчики', thermal: 'Нагрев', lowPower: 'Энергосбережение', network: 'Сеть', copy: 'Скопировать отчёт', copied: 'Скопировано',
     th: ['Холодный', 'Тёплый', 'Довольно тёплый', 'Горячий', 'Очень горячий', 'Критично', 'Выключается'],
     tScreen: 'Экран', tScreenD: 'Цвета, битые пиксели', tTouch: 'Касания', tTouchD: 'Проведи по всем клеткам', tSpeaker: 'Динамик', tSpeakerD: 'Левый, правый', tMic: 'Микрофон', tMicD: 'Скажи что-нибудь', tVib: 'Вибрация', tVibD: 'Чувствуешь?', tTorch: 'Фонарик', tTorchD: 'Вкл. / выкл.', tSensor: 'Датчики', tSensorD: 'Наклони телефон', tKeys: 'Кнопки', tKeysD: 'Кнопки громкости', tMulti: 'Мультитач', tMultiD: 'Сколько пальцев',
@@ -121,8 +121,8 @@ const T = {
     rPatch: 'Старое обновление безопасности', rPatchD: (m) => `Последнему обновлению безопасности ${m} мес. Проверь: Настройки → Обновление системы.`,
     rRam: 'Мало свободной RAM', rRamD: 'Закрой приложения, которыми не пользуешься.',
     rScreen: 'Много экранного времени', rScreenD: (h) => `Сегодня экран включён ${h}. Дай глазам отдохнуть.`,
-    webNote: 'В браузере видна только часть данных. Установи приложение Pulsas на телефон, чтобы видеть всё.',
-    days: 'дн.', hours: 'ч', min: 'мин', refresh: 'Обновить', about: 'Pulsas — бесплатное приложение с открытым кодом. Данные никуда не отправляются.',
+    webNote: 'В браузере видна только часть данных. Установи приложение Pulse на телефон, чтобы видеть всё.',
+    days: 'дн.', hours: 'ч', min: 'мин', refresh: 'Обновить', about: 'Pulse — бесплатное приложение с открытым кодом. Данные никуда не отправляются.',
   },
 };
 const LOCALE = { lt: 'lt-LT', en: 'en-GB', ru: 'ru-RU' };
@@ -213,7 +213,7 @@ function renderOverview() {
     </div>
     <div class="card"><h2>${esc(t('todo'))}</h2>${tips.map(([ic, k, d, c]) => `<div class="tip"><div class="ic" style="background:color-mix(in srgb,${c} 15%,transparent)">${ic}</div><div><b>${esc(t(k))}</b><span class="muted">${esc(d)}</span></div></div>`).join('') || `<p>✅ ${esc(t('allGood'))}</p>`}</div>
     ${i.platform === 'web' ? `<p class="note">${esc(t('webNote'))}</p>` : ''}
-    <p class="muted" style="text-align:center">${esc(t('about'))}<br>Pulsas v${VERSION}</p>`;
+    <p class="muted" style="text-align:center">${esc(t('about'))}<br>Pulse v${VERSION}</p>`;
   $$('[data-go]').forEach((el) => (el.onclick = () => { TAB = el.dataset.go; store.set('tab', TAB); render(); }));
 }
 
@@ -397,7 +397,7 @@ function renderInfo() {
     <div class="row" style="justify-content:center;margin:12px 0"><button class="btn" id="copy">📋 ${esc(t('copy'))}</button><button class="btn light" id="ref">↻ ${esc(t('refresh'))}</button></div>`;
   $('#copy').onclick = async () => {
     const { score } = scoreParts(i), b = i.battery || {};
-    const text = [`Pulsas ${VERSION} – ${new Date().toLocaleString(LOCALE[LANG])}`, `${t('score')}: ${score ?? '–'}/100`, ...rows.filter((r) => r[1] != null).map(([k, v]) => `${k}: ${v}`),
+    const text = [`Pulse ${VERSION} – ${new Date().toLocaleString(LOCALE[LANG])}`, `${t('score')}: ${score ?? '–'}/100`, ...rows.filter((r) => r[1] != null).map(([k, v]) => `${k}: ${v}`),
       `${t('battery')}: ${b.level ?? '–'}%, ${t('healthEst')}: ${batteryHealthPct(b) ?? '–'}%, ${t('cycles')}: ${b.cycles ?? '–'}`,
       i.storage?.total ? `${t('internal')}: ${gb(i.storage.total - i.storage.free)} / ${gb(i.storage.total)}` : '', i.memory?.total ? `RAM: ${gb(i.memory.total)}` : ''].filter(Boolean).join('\n');
     try { await navigator.clipboard.writeText(text); $('#copy').textContent = '✓ ' + t('copied'); } catch { if (Native.kind !== 'web') Native.call('share', text); }

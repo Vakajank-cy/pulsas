@@ -1,6 +1,6 @@
-<p align="center"><img src="assets/icon.png" width="120" alt="Pulsas icon"></p>
+<p align="center"><img src="assets/icon.png" width="120" alt="Pulse icon"></p>
 
-<h1 align="center">Pulsas</h1>
+<h1 align="center">Pulse</h1>
 
 <p align="center"><b>A health check for your phone.</b><br>
 Battery wear, storage, memory, heat, how much you use the phone, and tests for every part.<br>
@@ -39,13 +39,13 @@ The battery capacity is an estimate from numbers the phone reports and is most a
 
 | Device | File |
 | --- | --- |
-| Android 7 or newer | `Pulsas.apk` |
-| iPhone (iOS 15+) | `Pulsas.ipa` (install with AltStore or Sideloadly) |
-| Any browser (only part of the data) | `Pulsas.html` or [vakajank-cy.github.io/pulsas](https://vakajank-cy.github.io/pulsas/) |
+| Android 7 or newer | `Pulse.apk` |
+| iPhone (iOS 15+) | `Pulse.ipa` (install with AltStore or Sideloadly) |
+| Any browser (only part of the data) | `Pulse.html` or [vakajank-cy.github.io/pulsas](https://vakajank-cy.github.io/pulsas/) |
 
 All files are on the [latest release](https://github.com/Vakajank-cy/pulsas/releases/latest) and in [my App Store](https://vakajank-cy.github.io/vakajank-cy-github-io/store/).
 
-For screen time and app sizes on Android, Pulsas asks for **Usage access** (Settings opens; turn on Pulsas). This data stays on the phone.
+For screen time and app sizes on Android, Pulse asks for **Usage access** (Settings opens; turn on Pulse). This data stays on the phone.
 
 ## How it works
 
@@ -61,7 +61,7 @@ cd ios && xcodegen generate && open Pulsas.xcodeproj   # iPhone (on a Mac)
 
 ## Lietuviškai
 
-**Pulsas** – telefono sveikatos patikra: baterijos susidėvėjimas, atmintis, įkaitimas, kiek naudojamas telefonas (ekrano laikas, programos), ekrano, lietimo, garsiakalbio, mikrofono, vibracijos, žibintuvėlio, jutiklių ir mygtukų testai. Programa neturi interneto leidimo – niekas niekur nesiunčiama.
+**Pulse** – telefono sveikatos patikra: baterijos susidėvėjimas, atmintis, įkaitimas, kiek naudojamas telefonas (ekrano laikas, programos), ekrano, lietimo, garsiakalbio, mikrofono, vibracijos, žibintuvėlio, jutiklių ir mygtukų testai. Programa neturi interneto leidimo – niekas niekur nesiunčiama.
 
 ## License
 

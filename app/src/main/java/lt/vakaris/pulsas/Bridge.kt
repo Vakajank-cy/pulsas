@@ -263,7 +263,7 @@ class Bridge(private val act: MainActivity, private val web: WebView) {
 
     @JavascriptInterface
     fun share(text: String) {
-        act.runOnUiThread { act.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), "Pulsas")) }
+        act.runOnUiThread { act.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), "Pulse")) }
     }
 
     companion object {
